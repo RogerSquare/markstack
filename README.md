@@ -1,6 +1,14 @@
 # markstack
 
-Bookmark manager REST API with OpenAPI documentation.
+> Bookmark manager REST API — JWT auth, pagination, full OpenAPI/Swagger docs. The "boring backend" demo project that proves you can ship one cleanly.
+
+**Live demo:** Clone and `npm install && npm run dev`; Swagger UI at `http://localhost:3000/api-docs`
+**Stack:** TypeScript · Express 5 · SQLite (better-sqlite3) · JWT · Swagger/OpenAPI · Vitest
+**Status:** Active
+
+## What's interesting technically
+
+OpenAPI spec is the source of truth for the API surface — generated inline via JSDoc-style comments on each route, served at `/api-docs` automatically. Means the spec can never drift from the implementation: if the route handler changes shape, the comment changes with it, and Swagger UI reflects the new spec on next reload. Cuts the "API drift" failure mode that plagues hand-written API docs.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
